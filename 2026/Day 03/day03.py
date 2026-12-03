@@ -49,20 +49,20 @@ def second(forest) -> int:
         dx = that_x - this_x
         dy = that_y - this_y
 
-        # Use the rightward side once and skip squares that leave the grid.
-        valid = (dx > 0) & (this_x - dy >= 0) & (that_y + dx < rows)
-        dx = dx[valid]
-        dy = dy[valid]
-
         # Rotate (dx, dy) by 90 degrees to find the other two corners.
         third_y = this_y + dx
         third_x = this_x - dy
-        fourth_y = third_y + dy
-        fourth_x = third_x + dx
+        fourth_y = that_y + dx
+        fourth_x = that_x - dy
+
+        # A rightward side counts the square once. Its new corners extend left and down.
+        rightward = dx > 0
+        in_bounds = (third_x >= 0) & (fourth_y < rows)
+        candidates = rightward & in_bounds
 
         # Check both corners in the grid, as in first().
-        third_is_tree = forest[third_y, third_x]
-        fourth_is_tree = forest[fourth_y, fourth_x]
+        third_is_tree = forest[third_y[candidates], third_x[candidates]]
+        fourth_is_tree = forest[fourth_y[candidates], fourth_x[candidates]]
         for third_exists, fourth_exists in zip(third_is_tree, fourth_is_tree):
             if third_exists and fourth_exists:
                 squares += 1
