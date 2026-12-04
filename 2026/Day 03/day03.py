@@ -40,6 +40,7 @@ def first(forest) -> int:
     plt.show()
     return squares
 
+@print_timing
 def second(forest) -> int:
     trees = np.argwhere(forest)
     rows = forest.shape[0]
