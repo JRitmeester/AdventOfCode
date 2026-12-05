@@ -14,3 +14,4 @@ scratchpad.*
 **/input.txt
 .pytest_cache
 .python-version
+.vscode/launch.json
