@@ -24,6 +24,8 @@
 
 
 
+
+
 <p>
 Welcome to my Advent of Code repository! I tried to spice this repo up with a bunch of nice-to-haves. Since I started with AOC in 2020, I have haphazardly collected the daily Python files and manually collected the inputs. This had to change! So I incorporated the following features into my workflow:
 </p>
